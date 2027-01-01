@@ -1,82 +1,135 @@
-# Hotel Management System
+# 🏨 Enterprise Hotel Management System
 
-A high-performance, modular full-stack application designed to streamline hotel operations. Built with a scalable architecture, it manages guest bookings, food service, function halls, transport, and AI-driven concierge support.
+A robust, enterprise-grade full-stack hotel management platform engineered to automate and optimize every facet of hotel operations—from guest reservations and dynamic room management to food ordering, concierge support, and analytics.
 
 [![Architecture diagram of satyanarayana2712/hotel-management-system](https://gitdiagram.com/satyanarayana2712/hotel-management-system/diagram.png)](https://gitdiagram.com/satyanarayana2712/hotel-management-system?utm_source=readme&utm_medium=picture)
 
 ---
 
-## 🛠 Tech Stack
-
-*   **Frontend:** React, Vite, Tailwind CSS, Framer Motion
-*   **Backend:** Django, Django REST Framework (DRF)
-*   **Database:** PostgreSQL (Neon Cloud)
-*   **Authentication:** JWT (JSON Web Tokens)
-*   **AI Integration:** Google Gemini API
-*   **Deployment:** Render
+## 🌟 Executive Summary
+Modern hospitality demands seamless digital experiences and reliable backend coordination. This project delivers a production-ready solution featuring a decoupled architecture, strict role-based access control, secure JWT authentication, versioned REST endpoints, and an integrated AI concierge.
 
 ---
 
-## 🏗 System Architecture
+## 🚀 Key Features & Capabilities
 
-The project follows a **Decoupled Client-Server Architecture**:
-
-1.  **Client Tier (React):** A responsive Single Page Application (SPA) providing a polished user experience. State management is handled via React hooks and browser `localStorage`.
-2.  **API Tier (Django REST Framework):** A robust backend providing RESTful endpoints, versioned under `/api/v1/`. It manages business logic, authentication, and database interaction.
-3.  **Data Tier (PostgreSQL):** A relational database designed to maintain data integrity across complex relationships (Users, Rooms, Bookings, Orders).
+*   **🔒 Enterprise Authentication & Security:** Secure user registration, password hashing, and stateless token-based sessions using JSON Web Tokens (JWT).
+*   **👥 Role-Based Access Control (RBAC):** Distinct permission layers separating customer actions (booking, ordering) from administrative operations (inventory management, staff oversight).
+*   **🛏️ Comprehensive Resource Booking:** End-to-end management for luxury rooms, function halls, and transport/driver allocation.
+*   **🍽️ Integrated Dining & Ordering System:** Real-time food menu browsing, category-based filtering, cart management, and status-tracked room delivery orders.
+*   **🤖 AI-Powered Concierge:** Contextual assistant leveraging the Google Gemini API to answer guest inquiries and assist with hotel navigation.
+*   **🌐 Versioned API Design:** Scalable API routing under `/api/v1/` ensuring backward compatibility and clean maintenance.
 
 ---
 
-## 📂 Project Structure
+## 🏛️ System Architecture & Design
+
+The application implements a **Decoupled Client-Server Architecture** designed for horizontal scalability, high availability, and separation of concerns:
 
 ```text
-hotel-management-system/
-├── backend/            # Django project
-│   ├── apps/           # Modular domain apps (users, rooms, bookings, food, etc.)
-│   ├── config/         # Project settings and URL routing
-│   └── manage.py       # Django CLI
-├── frontend/           # React application
-│   ├── src/            # Components, pages, and services
-│   └── package.json    # Frontend dependencies
-└── docs/               # API documentation (Postman collections)
+┌────────────────────────────────────────────────────────┐
+│                   Client Layer (SPA)                   │
+│         React 19 / Vite / Tailwind CSS / Axios         │
+└───────────────────────────┬────────────────────────────┘
+                            │ HTTPS / REST (JSON)
+                            ▼
+┌────────────────────────────────────────────────────────┐
+│                 API Gateway & Backend                  │
+│       Django & Django REST Framework (DRF) / JWT       │
+└───────────────────────────┬────────────────────────────┘
+                            │ SQL / ORM Pool
+                            ▼
+┌────────────────────────────────────────────────────────┐
+│                     Data Tier                          │
+│               PostgreSQL (Neon Cloud)                  │
+└────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## ✨ Core Features
+## 📂 Modular Project Structure
 
-*   **Guest Lifecycle Management:** Intuitive room booking, function hall reservations, and food ordering.
-*   **Admin Dashboard:** Comprehensive control over hotel assets, user management, and service coordination.
-*   **Role-Based Access Control (RBAC):** Secure separation between customer and administrative functionalities.
-*   **AI Concierge:** Real-time guest support powered by the Gemini API.
-*   **Versioned APIs:** Future-proofed endpoint management (`/api/v1/`).
+The backend is structured into domain-driven Django apps, keeping code cleanly isolated and maintainable:
+
+```text
+hotel-management-system/
+├── backend/                        # Django REST Backend
+│   ├── apps/
+│   │   ├── users/                  # Custom User model & JWT Auth
+│   │   ├── rooms/                  # Room inventory & availability
+│   │   ├── bookings/               # Reservation workflows
+│   │   ├── food/                   # Menu items, orders, items
+│   │   ├── payments/               # Transaction tracking
+│   │   └── ai_assistant/           # Gemini AI concierge integration
+│   ├── config/                     # Global settings, wsgi, and routing
+│   ├── manage.py                   # Django management utility
+│   ├── requirements.txt            # Python dependencies
+│   └── Procfile                    # Render production process file
+├── frontend/                       # React / Vite Client Application
+│   ├── src/
+│   │   ├── components/             # Reusable UI elements (Navbar, Toast, Chatbot)
+│   │   ├── pages/                  # Views (Dashboard, Rooms, FoodMenu, Login)
+│   │   ├── services/               # Axios API client configuration
+│   │   └── routes/                 # Protected routing & Guards
+│   ├── package.json                # Node dependencies & scripts
+│   └── vite.config.js              # Vite bundler configuration
+└── docs/                           # Documentation & Postman collections
+```
 
 ---
 
-## 🚀 Getting Started
+## 🧰 Technology Stack Rationale
+
+| Layer | Technology | Why Chosen |
+| :--- | :--- | :--- |
+| **Frontend** | React 19 + Vite + Tailwind CSS | Component reusability, lightning-fast HMR builds, and utility-first responsive styling. |
+| **Backend** | Django & DRF | "Batteries-included" security features (CSRF, XSS protection), robust ORM, and rapid REST API creation. |
+| **Database** | PostgreSQL | Enterprise relational integrity, ACID compliance, and robust handling of complex relational schemas. |
+| **Auth** | SimpleJWT | Stateless token authentication, perfect for decoupled SPA-to-API communication. |
+| **AI** | Google Gemini SDK | High-performance contextual understanding for the smart concierge feature. |
+| **Deployment**| Render & Neon | Cloud-native hosting with automated pipelines and managed database scaling. |
+
+---
+
+## 🏃‍♂️ Quick Start Guide
 
 ### Prerequisites
-*   Python 3.12+
-*   Node.js 20+
+*   Python **3.12+**
+*   Node.js **20+**
+*   PostgreSQL instance
 
-### Backend Setup
+### 1. Backend Setup (Django)
 ```bash
 cd backend
 python -m venv venv
-source venv/bin/activate  # or .\venv\Scripts\activate on Windows
+# Activate virtual environment:
+# On Windows: .\venv\Scripts\activate
+# On macOS/Linux: source venv/bin/activate
+
 pip install -r requirements.txt
 python manage.py migrate
 python manage.py runserver
 ```
+*(Backend runs at `http://127.0.0.1:8000/`)*
 
-### Frontend Setup
+### 2. Frontend Setup (React)
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
+*(Frontend runs at `http://localhost:5173/`)*
 
 ---
 
-## 📄 License
-This project is for educational and internship purposes.
+## 🔑 Demo Credentials
+For testing and demonstration purposes:
+*   **Admin Access:** `admin101@gmail.com` / `Password@123`
+*   **Customer Access:** `customer101@gmail.com` / `Password@123`
+
+---
+
+## 📈 Scalability & Future Roadmap
+*   **Redis Caching:** Introduce caching for high-frequency reads (room availability lists, menu items) to minimize DB load.
+*   **Containerization:** Package services with Docker and Docker Compose for uniform staging and production environments.
+*   **Automated Testing:** Expand unit test coverage (pytest for backend, Vitest for frontend) to support CI/CD pipelines.
