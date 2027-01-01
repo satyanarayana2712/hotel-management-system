@@ -106,6 +106,12 @@ export default function LoginPage() {
           <div className="mb-8 text-center">
             <h2 className="text-4xl">Sign in</h2>
             <p className="mt-3 text-sm text-[var(--muted)]">Use your account to continue to the hotel portal.</p>
+
+            <div className="mt-4 rounded-2xl border border-[var(--border)] bg-[var(--surface-subtle,rgba(0,0,0,0.02))] p-3 text-left text-xs text-[var(--muted)]">
+              <p className="font-semibold text-[var(--text-strong)] mb-1">Demo Credentials:</p>
+              <p><span className="font-medium">Admin:</span> admin101@gmail.com / Password@123</p>
+              <p><span className="font-medium">Customer:</span> customer101@gmail.com / Password@123</p>
+            </div>
           </div>
 
           {error && (
