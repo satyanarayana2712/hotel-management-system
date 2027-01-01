@@ -1,49 +1,82 @@
 # Hotel Management System
 
-A full-stack hotel management system built using:
+A high-performance, modular full-stack application designed to streamline hotel operations. Built with a scalable architecture, it manages guest bookings, food service, function halls, transport, and AI-driven concierge support.
 
-- React.js
-- Django
-- Django REST Framework
-- PostgreSQL
+[![Architecture diagram of satyanarayana2712/hotel-management-system](https://gitdiagram.com/satyanarayana2712/hotel-management-system/diagram.png)](https://gitdiagram.com/satyanarayana2712/hotel-management-system?utm_source=readme&utm_medium=picture)
 
-## Features
+---
 
-- Room booking
-- Food ordering
-- Function hall booking
-- Vehicle booking
-- Driver allocation
-- Payments
-- Admin dashboard
+## 🛠 Tech Stack
 
-## Assignment Alignment
+*   **Frontend:** React, Vite, Tailwind CSS, Framer Motion
+*   **Backend:** Django, Django REST Framework (DRF)
+*   **Database:** PostgreSQL (Neon Cloud)
+*   **Authentication:** JWT (JSON Web Tokens)
+*   **AI Integration:** Google Gemini API
+*   **Deployment:** Render
 
-This project demonstrates the core requirements from the backend developer intern brief:
+---
 
-- User registration and login with hashed passwords and JWT authentication
-- Role-based access for customer and admin-like users
-- CRUD APIs for rooms and food items
-- React frontend for login, protected dashboard, and entity management
-- Swagger/OpenAPI documentation endpoint
-- Versioned API namespace under `/api/v1/` with a legacy `/api/` alias
-- Postman collection export in `docs/postman_collection.json`
+## 🏗 System Architecture
 
-## Scalability Note
+The project follows a **Decoupled Client-Server Architecture**:
 
-The backend is organized as modular Django apps, which makes it straightforward to add new domains like bookings, payments, or support tools without coupling everything into one module.
+1.  **Client Tier (React):** A responsive Single Page Application (SPA) providing a polished user experience. State management is handled via React hooks and browser `localStorage`.
+2.  **API Tier (Django REST Framework):** A robust backend providing RESTful endpoints, versioned under `/api/v1/`. It manages business logic, authentication, and database interaction.
+3.  **Data Tier (PostgreSQL):** A relational database designed to maintain data integrity across complex relationships (Users, Rooms, Bookings, Orders).
 
-For future scaling, the next practical steps are:
+---
 
-- Versioned API namespace is implemented under `/api/v1/`
-- A Postman collection export is included in `docs/postman_collection.json`
-- Introduce Redis caching for frequent reads like rooms and menu items
-- Add structured logging and Docker-based deployment
-- Export a Postman collection for easier API sharing and testing
+## 📂 Project Structure
 
-## Project Structure
+```text
+hotel-management-system/
+├── backend/            # Django project
+│   ├── apps/           # Modular domain apps (users, rooms, bookings, food, etc.)
+│   ├── config/         # Project settings and URL routing
+│   └── manage.py       # Django CLI
+├── frontend/           # React application
+│   ├── src/            # Components, pages, and services
+│   └── package.json    # Frontend dependencies
+└── docs/               # API documentation (Postman collections)
+```
 
-frontend/
-backend/
-docs/
+---
 
+## ✨ Core Features
+
+*   **Guest Lifecycle Management:** Intuitive room booking, function hall reservations, and food ordering.
+*   **Admin Dashboard:** Comprehensive control over hotel assets, user management, and service coordination.
+*   **Role-Based Access Control (RBAC):** Secure separation between customer and administrative functionalities.
+*   **AI Concierge:** Real-time guest support powered by the Gemini API.
+*   **Versioned APIs:** Future-proofed endpoint management (`/api/v1/`).
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+*   Python 3.12+
+*   Node.js 20+
+
+### Backend Setup
+```bash
+cd backend
+python -m venv venv
+source venv/bin/activate  # or .\venv\Scripts\activate on Windows
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
+```
+
+### Frontend Setup
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+---
+
+## 📄 License
+This project is for educational and internship purposes.
