@@ -45,6 +45,34 @@ The application implements a **Decoupled Client-Server Architecture** designed f
 └────────────────────────────────────────────────────────┘
 ```
 
+### 📊 Database Entity-Relationship (ER) Model
+
+The core relational structure mapping users, rooms, bookings, food orders, and payments:
+
+```text
+┌──────────────┐         1:N         ┌──────────────┐
+│     User     │────────────────────▶│   Booking    │
+│  (Custom)    │                     │  (Rooms/etc) │
+└──────┬───────┘                     └──────────────┘
+       │
+       │ 1:N
+       ▼
+┌──────────────┐         1:N         ┌──────────────┐
+│  FoodOrder   │────────────────────▶│  OrderItem   │
+└──────────────┘                     └──────┬───────┘
+                                            │ N:1
+                                            ▼
+                                     ┌──────────────┐
+                                     │   FoodItem   │
+                                     │    (Menu)    │
+                                     └──────────────┘
+```
+
+*   **User ── Booking (1:N):** A registered user can place multiple room or hall reservations.
+*   **User ── FoodOrder (1:N):** A user can place multiple food orders during their stay.
+*   **FoodOrder ── OrderItem (1:N):** Each food order contains multiple individual menu items with specific quantities and prices.
+*   **FoodItem ── OrderItem (1:N):** Menu items are referenced across multiple customer order items.
+
 ---
 
 ## 📂 Modular Project Structure
